@@ -1,4 +1,4 @@
-// The Real-or-mock modal replaces the old simulation banner. This lab is mock-only (the server answers 409 to Real), so the modal is fixed to MOCK.
+// The Real-or-mock modal says MOCK and what is simulated. This lab is mock-only (the server answers 409 to Real), so the modal is fixed to MOCK.
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import App, { MODE_LINES } from "./App.jsx";
@@ -14,7 +14,7 @@ const serve = (info) => {
 };
 
 describe("Real-or-mock modal", () => {
-  it("opens on MOCK with the old banner's facts (in-process mocks, real X.509 via openssl, nothing leaves the container) and Got it closes it", async () => {
+  it("opens on MOCK with the lab's facts (in-process mocks, real X.509 via openssl, nothing leaves the container) and Got it closes it", async () => {
     serve({ source: "mock", realAvailable: false });
     render(<App />);
     const modal = await screen.findByTestId("mode-modal");
@@ -37,12 +37,12 @@ describe("Real-or-mock modal", () => {
     expect(screen.getByTestId("mode-modal")).toHaveAttribute("data-mode", "mock");
   });
 
-  it("the lines say what is true: mock keeps the old facts, and the unreachable real slot never claims a real mode", () => {
+  it("the lines say what is true: mock keeps the lab's facts, and the unreachable real slot never claims a real mode", () => {
     expect(MODE_LINES.mock).toMatch(/in-process mocks/);
     expect(MODE_LINES.real).toMatch(/no real mode/);
   });
 
-  it("the old simulation banner is gone: no .banner element and no 'Simulation:' paragraph", async () => {
+  it("no simulation banner is rendered: no .banner element and no 'Simulation:' paragraph", async () => {
     serve({ source: "mock", realAvailable: false });
     const { container } = render(<App />);
     await screen.findByTestId("mode-modal");

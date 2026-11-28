@@ -17,7 +17,7 @@ import './app.css';
 
 const nodePos = (p) => p || { x: 0, y: 0 };
 
-// The Real-or-mock modal's lines (replaces the old simulation banner). This lab is mock-only (the server refuses Real with a 409), so the mode is fixed.
+// The Real-or-mock modal's lines. This lab is mock-only (the server refuses Real with a 409), so the mode is fixed.
 export const MODE_LINES = {
   mock: 'The CA, certificates and handshake are in-process mocks, though the certificates are real X.509 built with openssl. Nothing leaves this container.',
   real: 'This lab has no real mode: the CA, certificates and handshake always run in-process.',
