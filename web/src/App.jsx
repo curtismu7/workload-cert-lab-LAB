@@ -11,10 +11,17 @@ import TopMenu from './top-menu/TopMenu.jsx';
 import './top-menu/top-menu.css';
 import Json from './json/JsonPane.jsx';
 import './json/JsonPane.css';
+import ModeModal from './mode-modal/ModeModal.jsx';
 import './standalone-ui.css';
 import './app.css';
 
 const nodePos = (p) => p || { x: 0, y: 0 };
+
+// The Real-or-mock modal's lines (replaces the old simulation banner). This lab is mock-only (the server refuses Real with a 409), so the mode is fixed.
+export const MODE_LINES = {
+  mock: 'The CA, certificates and handshake are in-process mocks, though the certificates are real X.509 built with openssl. Nothing leaves this container.',
+  real: 'This lab has no real mode: the CA, certificates and handshake always run in-process.',
+};
 
 
 const PATTERN = {
@@ -204,7 +211,6 @@ export default function App() {
           onReset={reset}
         />
       </header>
-      <div className="banner">Simulation: the CA, certificates and handshake are in-process mocks using real X.509 (openssl). Nothing leaves this container. Mode: {mode}.</div>
       {present && story && (
         <section className="card result">
           <h2>{story.title} (presenter mode)</h2>
@@ -299,6 +305,7 @@ export default function App() {
       <footer className="muted">
         {health ? `health: ${health.status} (${health.catalogId})` : 'health: unknown'} · SPIFFE-style SVIDs, IETF WIMSE mutual-tls draft · mock only
       </footer>
+      <ModeModal mode="mock" lines={MODE_LINES} storageKey="wcl-mode" />
     </div>
   );
 }
