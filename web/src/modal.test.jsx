@@ -14,15 +14,15 @@ const serve = (info) => {
 };
 
 describe("Real-or-mock modal", () => {
-  it("opens on MOCK with the lab's facts (in-process mocks, real X.509 via openssl, nothing leaves the container) and Got it closes it", async () => {
+  it("opens on MOCK with the lab's facts (mocks inside this container, real X.509 via the openssl command, no outbound calls) and Got it closes it", async () => {
     serve({ source: "mock", realAvailable: false });
     render(<App />);
     const modal = await screen.findByTestId("mode-modal");
     expect(modal).toHaveAttribute("data-mode", "mock");
     expect(modal.textContent).toMatch(/^MOCK/);
-    expect(modal).toHaveTextContent(/in-process mocks/);
-    expect(modal).toHaveTextContent(/real X\.509 built with openssl/);
-    expect(modal).toHaveTextContent(/Nothing leaves this container/);
+    expect(modal).toHaveTextContent(/mocks run inside this container/);
+    expect(modal).toHaveTextContent(/real X\.509 built with the openssl command/);
+    expect(modal).toHaveTextContent(/The server makes no outbound calls/);
     fireEvent.click(screen.getByTestId("mode-modal-ok"));
     expect(screen.queryByTestId("mode-modal")).not.toBeInTheDocument();
   });
@@ -38,7 +38,7 @@ describe("Real-or-mock modal", () => {
   });
 
   it("the lines say what is true: mock keeps the lab's facts, and the unreachable real slot never claims a real mode", () => {
-    expect(MODE_LINES.mock).toMatch(/in-process mocks/);
+    expect(MODE_LINES.mock).toMatch(/mocks run inside this container/);
     expect(MODE_LINES.real).toMatch(/no real mode/);
   });
 
