@@ -3,6 +3,7 @@ import { MockAuthority } from './certs.js';
 import { getMode, setMode, realAvailable, REAL_HINT } from './mode.js';
 import { install as installNetguard, assertMockZeroOutbound } from './netguard.js';
 import { diagram as studioDiagram } from '../../scripts/diagram-data.mjs';
+import { mountShelfRoute } from './shelfLink.js';
 
 const TRUST_DOMAIN = 'corp.example.com';
 const WORKSPACE_ID = 'default';
@@ -24,7 +25,7 @@ const STORY = {
   ],
 };
 
-export function createApp() {
+export function createApp({ env = process.env } = {}) {
   installNetguard();
   const app = express();
   app.use(express.json({ limit: '256kb' }));
@@ -116,6 +117,11 @@ export function createApp() {
     const r = ca.verify({ leafPem, at: at ? new Date(at) : new Date() });
     res.json(r);
   });
+
+  // GET /api/shelf: the Demo Shelf URL for the header's Shelf link (shared/shelf-link-server; SHELF_URL, null when unset).
+  const shelf = express.Router();
+  mountShelfRoute(shelf, { env });
+  app.use('/api', shelf);
 
   // Rule 23: any unreachable upstream or bad request shape answers structured JSON, never an HTML page or a hang.
   app.use('/api', (err, _req, res, _next) => {
