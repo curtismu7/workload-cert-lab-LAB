@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Background, BackgroundVariant, Controls, Handle, MarkerType, Position, ReactFlow, ReactFlowProvider } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import DiagramStepBar from './components/DiagramStepBar.jsx';
+import ShelfLink from './components/ShelfLink.jsx';
 import { REFIT_EVENT, useFitOnResize } from './hooks/useFitOnResize';
 import { useDiagramStepper } from './hooks/useDiagramStepper';
 import { ArrowNoLabel, EdgeLabels, FitOpen, Passport, PassportActions } from './diagram-kit/DiagramKit.jsx';
@@ -209,7 +210,9 @@ export default function App() {
           present={{ active: present, onToggle: () => setPresent((p) => !p) }}
           talkTrack={{ active: talkTrack, onToggle: () => setTalkTrack((t) => !t) }}
           onReset={reset}
-        />
+        >
+          <ShelfLink />
+        </TopMenu>
       </header>
       {present && story && (
         <section className="card result">
